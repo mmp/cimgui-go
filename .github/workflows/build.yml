@@ -68,6 +68,10 @@ jobs:
     needs: build-linux-x64
     runs-on: macos-latest
 
+    # Without this, the libraries require the runner's macOS version.
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "13.4"
+
     permissions:
       # Give the default GITHUB_TOKEN write permission to commit and push the
       # added or changed files to the repository.
