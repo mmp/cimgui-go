@@ -217,24 +217,24 @@ func NewDrawDataBuilderFromC[SRC any](cvalue SRC) *DrawDataBuilder {
 	return &DrawDataBuilder{CData: internal.ReinterpretCast[*C.ImDrawDataBuilder](cvalue)}
 }
 
-type DrawIdx uint16
+type DrawIdx uint32
 
 // Handle returns C version of DrawIdx and its finalizer func.
 func (selfSrc *DrawIdx) Handle() (result *C.ImDrawIdx, fin func()) {
-	self := (*uint16)(selfSrc)
-	selfArg, selfFin := internal.WrapNumberPtr[C.ushort, uint16](self)
+	self := (*uint32)(selfSrc)
+	selfArg, selfFin := internal.WrapNumberPtr[C.uint, uint32](self)
 	return (*C.ImDrawIdx)(selfArg), func() { selfFin() }
 }
 
 // C is like Handle but returns plain type instead of pointer.
 func (self DrawIdx) C() (C.ImDrawIdx, func()) {
-	return C.ImDrawIdx(C.ushort(self)), func() {}
+	return C.ImDrawIdx(C.uint(self)), func() {}
 }
 
 // NewDrawIdxFromC creates DrawIdx from its C pointer.
 // SRC ~= *C.ImDrawIdx
 func NewDrawIdxFromC[SRC any](cvalue SRC) *DrawIdx {
-	return (*DrawIdx)((*uint16)(internal.ReinterpretCast[*C.ImDrawIdx](cvalue)))
+	return (*DrawIdx)((*uint32)(internal.ReinterpretCast[*C.ImDrawIdx](cvalue)))
 }
 
 type DrawList struct {

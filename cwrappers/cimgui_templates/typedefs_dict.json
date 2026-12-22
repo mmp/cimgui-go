@@ -10,7 +10,7 @@
   "ImDrawData": "struct ImDrawData",
   "ImDrawDataBuilder": "struct ImDrawDataBuilder",
   "ImDrawFlags": "int",
-  "ImDrawIdx": "unsigned short",
+  "ImDrawIdx": "unsigned int",
   "ImDrawList": "struct ImDrawList",
   "ImDrawListFlags": "int",
   "ImDrawListSharedData": "struct ImDrawListSharedData",

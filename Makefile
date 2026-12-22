@@ -153,11 +153,26 @@ define update
 		echo "$1/$4 HEAD is on: `git rev-parse HEAD`" >> ../../../cwrappers/VERSION.txt
 endef
 
+# drawidx32 makes the generated C declarations of ImDrawIdx match the
+# 32-bit ImDrawIdx that templates/drawidx.h sets for the C++ build. The
+# generator cannot take the define itself: it would expand ImDrawIdx to its
+# value and remove the type from the C header.
+define drawidx32
+	sed -e 's/typedef unsigned short ImDrawIdx;/typedef unsigned int ImDrawIdx;/' cwrappers/cimgui.h > cwrappers/cimgui.h.tmp
+	mv cwrappers/cimgui.h.tmp cwrappers/cimgui.h
+	grep -q 'typedef unsigned int ImDrawIdx;' cwrappers/cimgui.h
+	sed -e 's/"ImDrawIdx": "unsigned short"/"ImDrawIdx": "unsigned int"/' cwrappers/cimgui_templates/typedefs_dict.json > cwrappers/cimgui_templates/typedefs_dict.json.tmp
+	mv cwrappers/cimgui_templates/typedefs_dict.json.tmp cwrappers/cimgui_templates/typedefs_dict.json
+	grep -q '"ImDrawIdx": "unsigned int"' cwrappers/cimgui_templates/typedefs_dict.json
+endef
+
 .PHONY: update
 update: setup
 	rm -rf cwrappers/*
 	$(call update,cimgui,https://github.com/cimgui/cimgui,,imgui,docking, --cflags "glfw opengl3 opengl2 sdl2 -DIMGUI_USE_WCHAR32")
 	cat templates/assert.h >> cwrappers/imgui/imconfig.h
+	cat templates/drawidx.h >> cwrappers/imgui/imconfig.h
+	$(call drawidx32)
 	$(call imgui)
 	$(call impl)
 	$(call update,cimplot,https://github.com/cimgui/cimplot,,implot,master)
